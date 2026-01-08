@@ -1,4 +1,5 @@
 import asyncio
+import os
 import sys
 from pathlib import Path
 from unittest import result
@@ -27,12 +28,13 @@ async def fetch_clients(client_id: int = None, actif: bool = False):
     RETURN CLIENT
     Else: RETURN LIST OF CLIENTS
     """
+    BASE_API_URL = os.getenv("BASE_API_URL", "http://localhost:8301")
     if client_id:
-        URL_API_CLIENT = f"http://localhost:8000/signCheckIn/client/{client_id}"
+        URL_API_CLIENT = f"{BASE_API_URL}/signCheckIn/client/{client_id}"
     elif actif:
-        URL_API_CLIENT = "http://localhost:8000/signCheckIn/active_client"
+        URL_API_CLIENT = f"{BASE_API_URL}/signCheckIn/active_client"
     else:
-        URL_API_CLIENT = "http://localhost:8000/signCheckIn/list"
+        URL_API_CLIENT = f"{BASE_API_URL}/signCheckIn/list"
     
     try:
         logger.debug("Fetching clients from API...")

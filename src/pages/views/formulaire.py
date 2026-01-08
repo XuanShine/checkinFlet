@@ -1,12 +1,14 @@
 
 import datetime as dt
+import os
 import httpx
 from loguru import logger
 import flet as ft
 
 
-URL_INSERT = "http://localhost:8000/signCheckIn/insert"
-URL_MODIFY = "http://localhost:8000/signCheckIn/modify"
+BASE_API_URL = os.environ["BASE_API_URL"]
+URL_INSERT = f"{BASE_API_URL}/signCheckIn/insert"
+URL_MODIFY = f"{BASE_API_URL}/signCheckIn/modify"
 URL_POST = URL_INSERT  # Default to insert
 
 
