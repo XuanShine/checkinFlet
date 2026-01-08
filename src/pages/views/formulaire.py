@@ -4,6 +4,8 @@ import os
 import httpx
 from loguru import logger
 import flet as ft
+from dotenv import load_dotenv
+load_dotenv()
 
 
 BASE_API_URL = os.environ["BASE_API_URL"]

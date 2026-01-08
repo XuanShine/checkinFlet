@@ -6,10 +6,14 @@ from unittest import result
 from fastapi.concurrency import run_in_threadpool
 import httpx
 from loguru import logger
+from dotenv import load_dotenv
+load_dotenv()
 
 from .views.navigation import My_Navigation
 from .views.formulaire import Formulaire_Client
 from .views.menu import appbar
+
+
 
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent.parent))
