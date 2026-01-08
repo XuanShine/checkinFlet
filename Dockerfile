@@ -35,9 +35,11 @@ COPY . .
 
 # 8. Place the virtual environment in the PATH
 ENV PATH="/app/.venv/bin:$PATH"
-ENV BASE_API_URL="http://localhost:8301"
+ENV BASE_API_URL="http://10.0.0.2:8301"
+
+RUN uv sync
 
 # Expose port
 
 # Run py4web server
-CMD ["python", "-m", "flet", "run", "--host", "0.0.0.0", "--port", "8302"]
+CMD ["uv", "run", "flet", "run", "--web", "--host", "0.0.0.0", "--port", "8302"]

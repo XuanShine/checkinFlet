@@ -144,6 +144,7 @@ class Formulaire_Client(ft.Container):
                 self.page.snack_bar.open = True
                 
         except Exception as ex:
+            logger.error(f"URL = {URL_POST}")
             logger.error(f"Erreur de requête: {str(ex)}")
             self.page.snack_bar = ft.SnackBar(ft.Text(f"Erreur: {str(ex)}"))
             self.page.snack_bar.open = True
