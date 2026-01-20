@@ -8,6 +8,7 @@ authors = [
     { name = "Flet developer", email = "you@example.com" }
 ]
 dependencies = [
+  "fastapi>=0.128.0",
   "flet[all]>=0.80.1",
   "httpx>=0.28.1",
   "loguru>=0.7.3",
